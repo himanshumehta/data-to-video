@@ -8,20 +8,20 @@
     "gallery": "vite dev --config src/gallery/vite.config.ts"
   },
   "dependencies": {
-    "@remotion/bundler": "4.0.536",
-    "@remotion/cli": "4.0.536",
-    "@remotion/google-fonts": "4.0.536",
-    "@remotion/player": "4.0.536",
-    "@remotion/renderer": "4.0.536",
-    "p-limit": "^5.0.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "remotion": "4.0.536"
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "p-limit": "^7.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
   },
   "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "typescript": "^5.0.0",
     "vite": "^8.0.1"
   },

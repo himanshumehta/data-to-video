@@ -1,28 +1,50 @@
 version: 2
+# One monthly PR per ecosystem for minor/patch updates, plus one for semver-major
+# updates (they are more likely to need code changes, so they are reviewed apart).
 updates:
   - package-ecosystem: pip
     directory: "/"
     schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7 # let new releases age a week before proposing them
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: npm
-    directory: "/remotion"
-    schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7 # let new releases age a week before proposing them
     open-pull-requests-limit: 5
     groups:
-      # Remotion refuses to run with mixed package versions: update them together.
-      remotion:
-        patterns: ["remotion", "@remotion/*"]
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      pip-major:
+        patterns: ["*"]
+        update-types: ["major"]
+
+  - package-ecosystem: npm
+    directory: "/remotion"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7 # let new releases age a week before proposing them
+    open-pull-requests-limit: 5
+    groups:
+      # Remotion refuses to run with mixed package versions, and react / react-dom /
+      # their @types must move together: grouping everything keeps them in one PR.
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-major:
+        patterns: ["*"]
+        update-types: ["major"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7 # let new releases age a week before proposing them
+    open-pull-requests-limit: 5
+    groups:
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      github-actions-major:
+        patterns: ["*"]
+        update-types: ["major"]

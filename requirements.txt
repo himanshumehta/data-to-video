@@ -1,5 +1,5 @@
 # Core pipeline (zero-credential demo). Lower bounds are the first releases with no known
-# advisories at the time of writing; Dependabot proposes upgrades weekly.
+# advisories at the time of writing; Dependabot proposes upgrades monthly.
 Jinja2>=3.1.6,<4
 Pillow>=13.0.0,<14
 requests>=2.33.0,<3
